@@ -1,3 +1,6 @@
+# Generalidades
+t
+
 1.  Giro de la pieza
 
  * `int canrotate(int mat[][20],int fil,int col,pieza pis,char dir,int vasio)`

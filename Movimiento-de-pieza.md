@@ -55,6 +55,18 @@ Para una caída sencilla solo le añadimos una unidad.
 int canfall(int matriz[][20],int fil,int col,pieza pise,int vasio)//función comprobación
 pieza fall(pieza pis) //función de movimiento
 ```
+Las piezas tienen que ir cayendo de manera automática. Para ello utilizamos la librería time.h.
+```c
+now=time(NULL); //actualiza la variable de tiempo a la hora actual hasta los segundos
+
+         if(difftime(now,past)>=1)//si la diferencia entre las dos variables supera el segundo se ejecuta una caída sencilla
+         {
+             truefall(matestado,matscreen,empty,&exit,&old,&pos,cola,render,textura,&canhold,&puntuacion);//función de caída 
+             past=now;//se guarda la última hora de caída
+         }
+```
+truefall contiene las funciones canfall, fall y código extra para cuando la pieza no pueda caer.
+
 Para una caída larga es más sencillo hacer una sola función, ya que se usa la comprobación para hallar hasta donde se va a trasladar la pieza. 
 ```c
 pieza hardfall(pieza pis,int mat [][20],int vasio)

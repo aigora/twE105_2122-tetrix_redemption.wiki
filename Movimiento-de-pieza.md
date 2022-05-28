@@ -94,7 +94,7 @@ pieza hardfall(pieza pis,int mat [][20],int vasio)
 ```
 
 
-## Giro de la pieza
+## Rotaciones
 
  ```c
 int canrotate(int mat[][20],int fil,int col,pieza pis,char dir,int vasio)
@@ -131,3 +131,11 @@ Es una combinación de las funciones de movimiento lateral y las de rotación,an
 
 Comprueba que la pieza pueda girar, en caso negativo comprueba hacia que dirección puede desplazarse, lo simula y vuelve a comprobar si puede girar. 
 En caso afirmativo mueve y gira la pieza.
+
+
+## Hold
+Aunque esta función no siempre mueve la pieza, para activarla sigue el mismo patrón general.
+Lo que hace esta función es guardar la pieza que controla en es momento el jugador, si ya había una pieza guardada se intercambian las posiciones(se guarda la que estaba en juego y se juega la que estaba guardada). Cuenta con un comprobador para que si se ha hecho el cambio no se pueda volver a hacer hasta que la nueva pieza en juego caiga.
+```c
+pieza hold(pieza *hold,pieza curr,int *canhold,pieza cola[],SDL_Renderer *render, SDL_Texture *textura)
+```

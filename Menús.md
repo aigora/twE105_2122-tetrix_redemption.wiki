@@ -20,24 +20,26 @@ Cuando se presiona la tecla de escape, se cierra la ventana del juego para mostr
 ```c
 if(evento.key.keysym.sym==SDLK_ESCAPE)
                  {
-                    SDL_DestroyWindow(ventana); //cierra la ventana
+                    SDL_DestroyWindow(ventana);//se cierra la ventana
                     SDL_DestroyTexture(textura);
                     SDL_DestroyRenderer(render);
 
-                    exit=pausa(matestado,pos,holdedpiece,cola,puntuacion); //función de pausa
+                    exit=pausa(matestado,pos,holdedpiece,cola,puntuacion);//menu de pausa
 
-                    SDL_Init(SDL_INIT_EVERYTHING); //reinicio de la ventana una vez haya terminado la función
-                    ventana = SDL_CreateWindow( "Tetrix.exe", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 1920, 1080, SDL_WINDOW_SHOWN );
-                    render= SDL_CreateRenderer( ventana, -1, SDL_RENDERER_ACCELERATED );
-                    scene(render,ventana,textura,"sprites/Tetrix_Background.bmp");
-                    canhold=0;
-                    pos=hold(&holdedpiece,pos,&canhold,cola,render,textura);
-                    newframe(matestado,matscreen,10,20,empty,pos,render);
-                    rendercola(cola,4,render,textura);
+                    if(exit==0)//solo se reinicia la ventana si se va a seguir jugando
+                    {
+                        SDL_Init(SDL_INIT_EVERYTHING);
+                        ventana = SDL_CreateWindow( "Tetrix.exe", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 1920, 1080, SDL_WINDOW_SHOWN );
+                        render= SDL_CreateRenderer( ventana, -1, SDL_RENDERER_ACCELERATED );
+                        scene(render,ventana,textura,"sprites/Tetrix_Background.bmp");
+                        canhold=0;
+                        pos=hold(&holdedpiece,pos,&canhold,cola,render,textura);
+                        newframe(matestado,matscreen,10,20,empty,pos,render);
+                        rendercola(cola,4,render,textura);
 
-                    past=now; // para evitar un salto repentino tras la pausa
+                        past=now; // para evitar un salto repentino tras la pausa
+                    }
                  }
-
 ```
 Este menu tiene cuatro opciones:
 - Continuar: Sale del menu y reanuda la partida.

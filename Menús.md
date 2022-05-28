@@ -52,24 +52,38 @@ Cuando el jugador pierde se eje cuta el siguiente código:
      SDL_DestroyWindow(ventana);//cierra la ventana
      SDL_DestroyTexture(textura);
      SDL_DestroyRenderer(render);
-     while(exit==3) //Guardar puntuación
+    
+     i=0;
+     while(i==0)//Guardar puntuación
      {
          printf("Desea guardar la puntuacion? (y) (n) \n Su puntuacion: %i \n",puntuacion);
-         scanf("%c%c",&guardarpuntuacion,&guardarpuntuacion);//al darle al enter detecta un segudo char y hace dos veces el ciclo,para solucionarlo esperamos 2 chars
+         scanf("%c%c",&guardarpuntuacion,&guardarpuntuacion);//al dale al enterdetecta un segudo char y hace dos veces el ciclo
          if(guardarpuntuacion=='y')
          {
              appendscore(puntuacion);
-             exit=1;
+             i=1;
          }
          if(guardarpuntuacion=='n')
          {
-             exit=1;
+             i=1;
          }
      }
-     printf("Nueva partida? 1 (si) 0 (no)\n");//cargar una nueva partida o salir
-     scanf("%i",&replay);
-     if (replay!=0)
+     while(exit==1&&i==1)//crear una partida nueva  o salir
+        {
+            printf("Nueva partida? y (si) n (no)\n");
+            scanf("%c%c",&replayc,&replayc);
+            if(replayc=='y')
+            {
+                i=0;
+            }
+            if(replayc=='n')
+            {
+                replay=0;
+                i=0;
+            }
+     }
+     if (replay!=0)//si se ha elegido partida nueva 
      {
-         exit=0;
+         exit=0;//se vuelve a poner la variable salir a 0
      }
 ```
